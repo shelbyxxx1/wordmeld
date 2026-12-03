@@ -28,6 +28,7 @@ export function bindInput(root, getState, setState) {
   });
 
   window.addEventListener('keydown', (event) => {
+    if (event.repeat) return;
     const state = getState();
     const key = event.key.toLowerCase();
     if (key === 'r') {

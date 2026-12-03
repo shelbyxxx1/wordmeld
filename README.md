@@ -6,11 +6,15 @@
 
 Wordmeld is a little wordplay workshop: pick two everyday words that fit an impossible definition, then fuse them into one brand-new thing. Eight inventions, a ticking clock, and a cabinet full of curious names.
 
+Every round rewards quick first-try inventions, and a wrong blend reveals the first letters so you can get back to making things up.
+
 ## Run it
 
 ```sh
+# Terminal 1: start the local game server
 node serve.ts
-# Open http://localhost:8080
+# Open http://localhost:8080 in your browser.
+# Terminal 2: build the judge dossier into ./out
 MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 

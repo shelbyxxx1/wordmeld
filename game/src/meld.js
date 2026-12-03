@@ -1,4 +1,5 @@
 export function fuse(wordA, wordB, puzzle) {
+  if (typeof wordA !== 'string' || typeof wordB !== 'string' || !puzzle?.wordA || !puzzle?.wordB) return null;
   const selected = new Set([String(wordA).toUpperCase(), String(wordB).toUpperCase()]);
   if (selected.size !== 2) return null;
   const correct = new Set([puzzle.wordA.toUpperCase(), puzzle.wordB.toUpperCase()]);

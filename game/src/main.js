@@ -1,9 +1,10 @@
 import { bindInput } from './input.js';
-import { render } from './render.js';
+import { render, renderTimer } from './render.js';
 import { createGameState, tickTimer } from './state.js';
 import { makeShotState } from './shots.js';
 
 const app = document.querySelector('#app');
+if (!app) throw new Error('Wordmeld needs a page element with id="app".');
 const params = new URLSearchParams(window.location.search);
 const requestedSeed = Number(params.get('seed') ?? 1);
 const seed = Number.isFinite(requestedSeed) ? requestedSeed : 1;
@@ -26,9 +27,16 @@ function update(next) {
 bindInput(app, () => state, update);
 redraw();
 
-window.setInterval(() => {
-  const now = performance.now();
-  const elapsed = Math.min((now - lastTick) / 1000, 1);
-  lastTick = now;
-  update(tickTimer(state, elapsed));
-}, 250);
+if (!shot) {
+  window.setInterval(() => {
+    const now = performance.now();
+    const elapsed = (now - lastTick) / 1000;
+    lastTick = now;
+    const next = tickTimer(state, elapsed);
+    if (next.mode !== state.mode) update(next);
+    else {
+      state = next;
+      renderTimer(state, app);
+    }
+  }, 250);
+}

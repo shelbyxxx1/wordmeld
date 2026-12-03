@@ -12,6 +12,8 @@ export function makeRandom(seed = 1) {
 }
 
 export function shuffle(items, random = Math.random) {
+  if (!Array.isArray(items)) throw new TypeError('Shuffle expects an array.');
+  if (typeof random !== 'function') throw new TypeError('Shuffle expects a random-number function.');
   const result = [...items];
   for (let index = result.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(random() * (index + 1));

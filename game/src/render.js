@@ -15,7 +15,7 @@ function renderHowTo() {
   return `
     <ol class="howto-list">
       <li class="howto-item"><span class="howto-number">1</span><p>Read a curious definition. Find its two source words among eight tiles.</p></li>
-      <li class="howto-item"><span class="howto-number">2</span><p>Fuse the pair into a made-up thing. A miss costs 5 points; solve eight before the 2:30 clock runs out.</p></li>
+      <li class="howto-item"><span class="howto-number">2</span><p>Fuse both roots into one new made-up word. A miss costs 5; solve eight before 2:30.</p></li>
       <li class="howto-item"><span class="howto-number">3</span><p>Mouse: click two tiles; click again to undo. Keys: 1–8 select, Enter fuses, R restarts, H shows help.</p></li>
     </ol>
     <p class="score-note">100 for a meld · up to 50 for speed · +25 more for each first-try streak step</p>
@@ -51,9 +51,10 @@ function renderTitle() {
 function renderTile(tile, state) {
   const selected = state.selected.includes(tile.id);
   const solved = state.mode === 'round-end' && selected;
+  const fuseOrder = state.feedback?.kind === 'correct' ? state.selected.indexOf(tile.id) : -1;
   const disabled = state.mode !== 'play';
   return `
-    <button class="tile${selected ? ' selected' : ''}${solved ? ' correct-tile' : ''}" data-tile="${tile.id}" aria-pressed="${selected}" ${disabled ? 'disabled' : ''} aria-label="Tile ${tile.id + 1}: ${escapeHtml(tile.word)}">
+    <button class="tile${selected ? ' selected' : ''}${solved ? ' correct-tile' : ''}${fuseOrder === 0 ? ' fuse-first' : ''}${fuseOrder === 1 ? ' fuse-second' : ''}" data-tile="${tile.id}" aria-pressed="${selected}" ${disabled ? 'disabled' : ''} aria-label="Tile ${tile.id + 1}: ${escapeHtml(tile.word)}">
       <span class="tile-number">WORD TILE</span>
       <span class="tile-word">${escapeHtml(tile.word)}</span>
       <span class="tile-key" aria-hidden="true">${tile.id + 1}</span>
@@ -66,6 +67,7 @@ function renderFuseTray(state) {
     const points = state.feedback.points;
     return `
       <div class="fuse-tray correct-pop" aria-live="polite">
+        <span class="fuse-spark" aria-hidden="true">✳</span>
         <span class="meld-word">${escapeHtml(state.feedback.meld)}</span>
         <span class="feedback-points">+${points.total} pts</span>
       </div>
@@ -195,4 +197,12 @@ export function render(state, root) {
   if (state.mode === 'title') root.innerHTML = renderTitle();
   else if (state.mode === 'game-over') root.innerHTML = renderEnd(state);
   else root.innerHTML = renderPlay(state);
+}
+
+export function renderTimer(state, root) {
+  const timer = root.querySelector('.timer');
+  const timerValue = root.querySelector('.timer strong');
+  if (!timer || !timerValue) return;
+  timerValue.textContent = formatClock(state.timeRemaining);
+  timer.classList.toggle('urgent', state.timeRemaining <= 20);
 }

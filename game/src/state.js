@@ -136,6 +136,7 @@ export function advanceRound(state) {
 
 export function tickTimer(state, deltaSeconds) {
   if (state.mode !== 'play' && state.mode !== 'round-end') return state;
+  if (!Number.isFinite(deltaSeconds) || deltaSeconds <= 0) return state;
   const elapsed = Math.max(0, deltaSeconds);
   const timeRemaining = Math.max(0, state.timeRemaining - elapsed);
   const next = {

@@ -22,11 +22,18 @@ function fuseGuaranteedMiss(state) {
 }
 
 export function makeShotState(scene, seed = 1) {
+  if (!['start', 'play', 'end'].includes(scene)) throw new RangeError(`Unknown screenshot scene: ${scene}`);
   let state = createGameState(seed);
   if (scene === 'start') return state;
 
   state = startGame(state);
-  if (scene === 'play') return fuseCorrectPair(state);
+  if (scene === 'play') {
+    for (let index = 0; index < 3; index += 1) {
+      state = fuseCorrectPair(state);
+      state = advanceRound(state);
+    }
+    return fuseCorrectPair(state);
+  }
   if (scene === 'end') {
     for (let index = 0; index < state.rounds.length; index += 1) {
       if (index === 2 || index === 5) state = fuseGuaranteedMiss(state);

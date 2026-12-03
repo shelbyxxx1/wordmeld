@@ -322,6 +322,7 @@ button { color: inherit; font: inherit; }
 .fuse-prompt { color: #8c8577; font-size: 10px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
 .fuse-plus { color: #bca98a; font-family: var(--serif); font-size: 20px; }
 .meld-word { color: var(--ink); font-family: var(--serif); font-size: clamp(25px, 3vw, 37px); font-weight: 700; letter-spacing: -.045em; line-height: 1; overflow-wrap: anywhere; }
+.fuse-spark { color: #c68a2d; font-size: 24px; line-height: .8; text-shadow: 0 0 12px #e9b95499; animation: spark-bloom .5s ease-out both; }
 .feedback-points { color: var(--mint-ink); font-size: 12px; font-weight: 900; white-space: nowrap; }
 .feedback-row { min-height: 21px; margin: 0 0 9px; gap: 8px; font-size: 11px; }
 .feedback-message { color: var(--ink-soft); font-weight: 800; }
@@ -352,6 +353,8 @@ button { color: inherit; font: inherit; }
 .tile:hover { transform: translateY(-2px); border-color: #b7a88e; box-shadow: 0 5px 10px #43331d13; }
 .tile.selected { transform: translateY(-2px); border-color: #bf8645; border-bottom-color: #9a6421; background: #fbefd2; box-shadow: 0 0 0 3px #e9b95455, 0 4px 9px #43331d14; }
 .tile.correct-tile { border-color: #8bb59a; border-bottom-color: #4c8662; background: #e8f3e6; }
+.tile.fuse-first { animation: fuse-left .46s cubic-bezier(.2, .8, .2, 1) both; }
+.tile.fuse-second { animation: fuse-right .46s cubic-bezier(.2, .8, .2, 1) both; }
 .tile:disabled { cursor: default; }
 .tile:disabled:hover { transform: none; }
 .tile-number { color: #9a927f; font-size: 9px; font-weight: 900; letter-spacing: .1em; }
@@ -410,6 +413,24 @@ button { color: inherit; font: inherit; }
   0% { transform: scale(.82); opacity: 0; }
   70% { transform: scale(1.05); }
   100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fuse-left {
+  0% { transform: translateX(0) scale(1); }
+  45% { transform: translateX(13px) scale(.95); box-shadow: 0 0 0 4px #e9b95466; }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes fuse-right {
+  0% { transform: translateX(0) scale(1); }
+  45% { transform: translateX(-13px) scale(.95); box-shadow: 0 0 0 4px #e9b95466; }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@keyframes spark-bloom {
+  0% { transform: rotate(-35deg) scale(.25); opacity: 0; }
+  60% { transform: rotate(12deg) scale(1.25); opacity: 1; }
+  100% { transform: rotate(0) scale(1); opacity: 1; }
 }
 
 @keyframes timer-pulse {

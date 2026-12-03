@@ -7,6 +7,7 @@ import {
   openSync,
   readdirSync,
   readSync,
+  rmSync,
   writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
@@ -14,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier, DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
 const repository = fileURLToPath(new URL('.', import.meta.url));
-const output = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const output = process.env.MAKEFUN_OUTPUT_DIR?.trim() || '/output';
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
@@ -24,6 +25,8 @@ const caps: DossierCaps = {
 };
 
 mkdirSync(output, { recursive: true });
+rmSync(join(output, 'game'), { recursive: true, force: true });
+rmSync(join(output, 'screenshots'), { recursive: true, force: true });
 cpSync(join(repository, 'game'), join(output, 'game'), { recursive: true, force: true });
 mkdirSync(join(output, 'screenshots'), { recursive: true });
 if (existsSync(join(repository, 'screenshots'))) {
